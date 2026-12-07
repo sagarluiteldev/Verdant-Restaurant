@@ -2,7 +2,6 @@ import React from 'react';
 import { CONTACT_INFO } from '../data/siteData';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { Navbar } from '../components/Navbar';
-import { SubFooter } from '../components/SubFooter';
 import { Reveal } from '../components/Reveal';
 import { VerticalLineBottom, VerticalLineTop } from '../components/DecorativeLines';
 
@@ -52,8 +51,6 @@ export const ContactPage: React.FC = () => {
 
         <VerticalLineBottom delay={0.6} />
       </div>
-
-      <SubFooter />
     </Reveal>
   );
 };

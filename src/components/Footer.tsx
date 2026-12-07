@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { QUICK_LINKS, SOCIAL_LINKS } from '../data/siteData';
 import { Reveal } from './Reveal';
 import { SubtitleBar, VerticalLineBottom } from './DecorativeLines';
-import { SubFooter } from './SubFooter';
 
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -106,8 +105,6 @@ export const Footer: React.FC = () => {
           </Reveal>
         </div>
       </div>
-
-      <SubFooter />
     </Reveal>
   );
 };

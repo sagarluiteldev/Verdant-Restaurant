@@ -10,7 +10,7 @@ export const ASSETS = {
   number3:
     'https://cdn.prod.website-files.com/67bcaa3190819435d319a786/67bcaa3190819435d319a7aa_e2d7cf684e0d9afecbc9e4c967401c5c_Number%203.svg',
   hero:
-    'https://assets.lummi.ai/assets/QmRQKvTkbVbJqjr2BuSGPHD5rn4Av8vbBaoHGKQJDEZMWv?auto=format&w=1920',
+    'https://assets.lummi.ai/assets/QmcS9nAVHuYWa3ZvaVCqTaAwWAwTawnmWgq5bufHBSfx8Z?auto=format&w=1920',
   img1:
     'https://assets.lummi.ai/assets/QmXSfaRFxa9bEFhwsQzTbgkJv13MzibPfwp8w5GmXp2SnD?auto=format&w=1000',
   img2:

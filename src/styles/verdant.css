@@ -305,14 +305,14 @@ figcaption {
 }
 
 .image-shape {
-  background-image: url("https://assets.lummi.ai/assets/QmRQKvTkbVbJqjr2BuSGPHD5rn4Av8vbBaoHGKQJDEZMWv?fm=jpg&w=1920");
+  background-image: url("https://assets.lummi.ai/assets/QmcS9nAVHuYWa3ZvaVCqTaAwWAwTawnmWgq5bufHBSfx8Z?fm=jpg&w=1920");
   background-image: image-set(
-    url("https://assets.lummi.ai/assets/QmRQKvTkbVbJqjr2BuSGPHD5rn4Av8vbBaoHGKQJDEZMWv?fm=avif&w=1280") type("image/avif") 1x,
-    url("https://assets.lummi.ai/assets/QmRQKvTkbVbJqjr2BuSGPHD5rn4Av8vbBaoHGKQJDEZMWv?fm=avif&w=2560") type("image/avif") 2x,
-    url("https://assets.lummi.ai/assets/QmRQKvTkbVbJqjr2BuSGPHD5rn4Av8vbBaoHGKQJDEZMWv?fm=webp&w=1280") type("image/webp") 1x,
-    url("https://assets.lummi.ai/assets/QmRQKvTkbVbJqjr2BuSGPHD5rn4Av8vbBaoHGKQJDEZMWv?fm=webp&w=2560") type("image/webp") 2x,
-    url("https://assets.lummi.ai/assets/QmRQKvTkbVbJqjr2BuSGPHD5rn4Av8vbBaoHGKQJDEZMWv?fm=jpg&w=1280") type("image/jpeg") 1x,
-    url("https://assets.lummi.ai/assets/QmRQKvTkbVbJqjr2BuSGPHD5rn4Av8vbBaoHGKQJDEZMWv?fm=jpg&w=2560") type("image/jpeg") 2x
+    url("https://assets.lummi.ai/assets/QmcS9nAVHuYWa3ZvaVCqTaAwWAwTawnmWgq5bufHBSfx8Z?fm=avif&w=1280") type("image/avif") 1x,
+    url("https://assets.lummi.ai/assets/QmcS9nAVHuYWa3ZvaVCqTaAwWAwTawnmWgq5bufHBSfx8Z?fm=avif&w=2560") type("image/avif") 2x,
+    url("https://assets.lummi.ai/assets/QmcS9nAVHuYWa3ZvaVCqTaAwWAwTawnmWgq5bufHBSfx8Z?fm=webp&w=1280") type("image/webp") 1x,
+    url("https://assets.lummi.ai/assets/QmcS9nAVHuYWa3ZvaVCqTaAwWAwTawnmWgq5bufHBSfx8Z?fm=webp&w=2560") type("image/webp") 2x,
+    url("https://assets.lummi.ai/assets/QmcS9nAVHuYWa3ZvaVCqTaAwWAwTawnmWgq5bufHBSfx8Z?fm=jpg&w=1280") type("image/jpeg") 1x,
+    url("https://assets.lummi.ai/assets/QmcS9nAVHuYWa3ZvaVCqTaAwWAwTawnmWgq5bufHBSfx8Z?fm=jpg&w=2560") type("image/jpeg") 2x
   );
   background-position: 50%;
   background-repeat: no-repeat;
@@ -323,7 +323,8 @@ figcaption {
   position: absolute;
   inset: 0%;
   opacity: 0;
-  will-change: opacity;
+  transform-origin: center center;
+  will-change: opacity, transform;
 }
 
 @media (hover: none) and (pointer: coarse) {
@@ -1258,38 +1259,6 @@ figcaption {
   color: var(--heading);
 }
 
-.sub-footer {
-  background-color: var(--light);
-  text-align: center;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  padding: 22px 30px;
-  display: flex;
-  overflow: hidden;
-  margin-top: auto;
-}
-
-.text-sub-footer {
-  color: var(--paragraphs);
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  max-width: 1200px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 130%;
-}
-
-.link-sub-footer {
-  color: var(--heading);
-  text-decoration: none;
-  transition: color 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.link-sub-footer:hover {
-  color: var(--accent-a);
-}
-
 /* Forms & Inputs */
 .text-field {
   background-color: var(--background-a);
@@ -1713,6 +1682,11 @@ figcaption {
     height: 140vh;
   }
 
+  .section-hero,
+  .image-shape {
+    background-attachment: scroll;
+  }
+
   .grid-navbar {
     padding: 15px 18px;
   }
@@ -1877,6 +1851,17 @@ figcaption {
     padding-bottom: 30px;
     padding-left: 24px;
     padding-right: 24px;
+  }
+
+  .section-hero .grid-hero {
+    min-height: calc(100vh - 68px);
+    min-height: calc(100svh - 68px);
+  }
+
+  .shape {
+    height: 82vh;
+    height: 82svh;
+    margin-top: 16px;
   }
 
   .nav-button {

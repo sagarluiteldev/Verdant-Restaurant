@@ -30,20 +30,43 @@ export const ParallaxBox: React.FC<ParallaxBoxProps> = ({
       if (!el) return;
 
       const mm = gsap.matchMedia();
-      const query = disableOnMobilePortrait ? '(min-width: 480px)' : 'all';
 
-      mm.add(query, () => {
+      mm.add(
+        '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
+        () => {
+          gsap.fromTo(
+            el,
+            { y: 70 },
+            {
+              y: -70,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.4,
+              },
+            }
+          );
+        }
+      );
+
+      const mobileQuery = disableOnMobilePortrait
+        ? '(min-width: 480px) and (max-width: 767px) and (prefers-reduced-motion: no-preference)'
+        : '(max-width: 767px) and (prefers-reduced-motion: no-preference)';
+
+      mm.add(mobileQuery, () => {
         gsap.fromTo(
           el,
-          { y: 70 },
+          { y: 40 },
           {
-            y: -70,
+            y: -40,
             ease: 'none',
             scrollTrigger: {
               trigger: el,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 1.4,
+              scrub: 0.8,
             },
           }
         );

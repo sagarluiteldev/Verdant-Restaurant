@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { Navbar } from '../components/Navbar';
-import { SubFooter } from '../components/SubFooter';
 import { Reveal } from '../components/Reveal';
 import { VerticalLineBottom, VerticalLineTop } from '../components/DecorativeLines';
 
@@ -150,8 +149,6 @@ export const ReservationPage: React.FC = () => {
 
         <VerticalLineBottom delay={0.6} />
       </div>
-
-      <SubFooter />
     </Reveal>
   );
 };

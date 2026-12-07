@@ -28,36 +28,83 @@ export const HomePage: React.FC = () => {
   const imageShapeRef = useRef<HTMLDivElement>(null);
   const heroPosts = BLOG_POSTS.slice(0, 3);
 
-  // Replicates Webflow IX2 "Shape" (a) scroll interaction:
-  // While .shape scrolls into view (5% -> 50%, smoothing 96):
-  //   .shape width: 50% -> 100%
-  //   .image-shape opacity: 0 -> 1
+  // Replicates Verdant's expanding gate-arch scroll interaction:
+  // - Desktop (>=768px): .shape widens 50% -> 100%, .image-shape fades 0 -> 1
+  // - Mobile (<768px): waits until arch enters lower viewport (top 84% -> top 14%)
+  //   so it starts from below the hero fold and completes cleanly in view
   useGSAP(
     () => {
       const shapeEl = shapeRef.current;
       const imageEl = imageShapeRef.current;
       if (!shapeEl || !imageEl) return;
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: shapeEl,
-          start: 'top 95%',
-          end: 'center center',
-          scrub: 1.4,
-        },
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: reduce)', () => {
+        gsap.set(shapeEl, { width: '100%' });
+        gsap.set(imageEl, { opacity: 1, scale: 1 });
       });
 
-      tl.fromTo(
-        shapeEl,
-        { width: '50%' },
-        { width: '100%', ease: 'none' },
-        0
-      ).fromTo(
-        imageEl,
-        { opacity: 0 },
-        { opacity: 1, ease: 'none' },
-        0
+      mm.add(
+        '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
+        () => {
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: shapeEl,
+              start: 'top 95%',
+              end: 'center center',
+              scrub: 1.4,
+            },
+          });
+
+          tl.fromTo(
+            shapeEl,
+            { width: '50%' },
+            { width: '100%', ease: 'none' },
+            0
+          ).fromTo(
+            imageEl,
+            { opacity: 0 },
+            { opacity: 1, ease: 'none' },
+            0
+          );
+        }
       );
+
+      mm.add(
+        '(max-width: 767px) and (prefers-reduced-motion: no-preference)',
+        () => {
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: shapeEl,
+              start: 'top 84%',
+              end: 'top 14%',
+              scrub: 0.65,
+            },
+          });
+
+          tl.fromTo(
+            shapeEl,
+            { width: '52%' },
+            { width: '100%', ease: 'power1.inOut', duration: 1 },
+            0
+          )
+            .fromTo(
+              imageEl,
+              { opacity: 0 },
+              { opacity: 1, ease: 'power2.out', duration: 0.65 },
+              0
+            )
+            .fromTo(
+              imageEl,
+              { scale: 1.08 },
+              { scale: 1, ease: 'power2.out', duration: 1 },
+              0
+            );
+        }
+      );
+
+      return () => mm.revert();
     },
     { scope: shapeRef }
   );

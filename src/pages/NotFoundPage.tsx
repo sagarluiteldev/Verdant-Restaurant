@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { Navbar } from '../components/Navbar';
-import { SubFooter } from '../components/SubFooter';
 import { Reveal } from '../components/Reveal';
 import { VerticalLineBottom, VerticalLineTop } from '../components/DecorativeLines';
 
@@ -29,7 +28,6 @@ export const NotFoundPage: React.FC = () => {
         </div>
         <VerticalLineBottom delay={0.6} />
       </div>
-      <SubFooter />
     </Reveal>
   );
 };

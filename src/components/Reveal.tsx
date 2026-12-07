@@ -32,26 +32,70 @@ export const Reveal: React.FC<RevealProps> = ({
       const el = ref.current;
       if (!el) return;
 
-      gsap.fromTo(
-        el,
-        {
-          opacity: 0,
-          y: opacityOnly ? 0 : 15,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          delay,
-          ease: 'power2.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 96%',
-            once: true,
-          },
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: reduce)', () => {
+        gsap.set(el, { opacity: 1, ...(opacityOnly ? {} : { y: 0 }) });
+      });
+
+      mm.add(
+        '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
+        () => {
+          gsap.fromTo(
+            el,
+            {
+              opacity: 0,
+              ...(opacityOnly ? {} : { y: 15 }),
+            },
+            {
+              opacity: 1,
+              ...(opacityOnly ? {} : { y: 0, clearProps: 'transform' }),
+              duration: 1,
+              delay,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 96%',
+                once: true,
+              },
+            }
+          );
         }
       );
+
+      mm.add(
+        '(max-width: 767px) and (prefers-reduced-motion: no-preference)',
+        () => {
+          const isAboveFoldHero =
+            el.closest(
+              '.section-hero, .section-top, .section-full, .utility-page-wrap'
+            ) !== null;
+
+          gsap.fromTo(
+            el,
+            {
+              opacity: 0,
+              ...(opacityOnly ? {} : { y: 28 }),
+            },
+            {
+              opacity: 1,
+              ...(opacityOnly ? {} : { y: 0, clearProps: 'transform' }),
+              duration: 0.75,
+              delay: isAboveFoldHero
+                ? delay * 0.65
+                : Math.min(delay * 0.5, 0.25),
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: el,
+                start: isAboveFoldHero ? 'top 96%' : 'top 84%',
+                once: true,
+              },
+            }
+          );
+        }
+      );
+
+      return () => mm.revert();
     },
     { scope: ref, dependencies: [delay, opacityOnly] }
   );
